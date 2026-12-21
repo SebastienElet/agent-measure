@@ -1,0 +1,14 @@
+# Prerequisites: enable "Allow auto-merge" and require CI checks on main.
+name: Dependabot auto-merge
+on:
+  # pull_request_target permits a write token for Dependabot without running PR code.
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions: {}
+
+jobs:
+  automerge:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: SebastienElet/dotfiles/.github/workflows/dependabot-automerge-reusable.yml@c37fd94cf8ccd5836d71c38b9cf16cf67a18d0e7 # main 2026-10-28
